@@ -4,8 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "nodemon ./src/server.js",
-    "fix": "eslint ./src --fix"
+    "start": "node ./src/server.js",
+    "fix": "eslint ./src --fix",
+    "start-dev": "nodemon ./src/server.js"
   },
   "keywords": [],
   "author": "",

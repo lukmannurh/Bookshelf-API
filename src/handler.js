@@ -11,14 +11,14 @@ const addBookHandler = (request, h) => {
     pageCount,
     readPage,
     reading
-  } = request.payload
+  } = request.payload || {}
 
   const id = nanoid(16)
   const insertedAt = new Date().toISOString()
   const updatedAt = insertedAt
   const finished = pageCount === readPage
 
-  if (name === undefined) {
+  if (typeof name !== 'string' || name.trim() === '') {
     const response = h.response({
       status: 'fail',
       message: 'Gagal menambahkan buku. Mohon isi nama buku'
@@ -146,13 +146,13 @@ const editBookByIdHandler = (request, h) => {
     pageCount,
     readPage,
     reading
-  } = request.payload
+  } = request.payload || {}
 
   const updatedAt = new Date().toISOString()
   const finished = pageCount === readPage
   const index = books.findIndex((book) => book.id === id)
 
-  if (name === undefined) {
+  if (typeof name !== 'string' || name.trim() === '') {
     const response = h.response({
       status: 'fail',
       message: 'Gagal memperbarui buku. Mohon isi nama buku'
