@@ -20,7 +20,7 @@
     "nodemon": "^2.0.20"
   },
   "dependencies": {
-    "@hapi/hapi": "^20.2.2",
+    "@hapi/hapi": "^21.4.15",
     "nanoid": "^3.3.4"
   }
 }
